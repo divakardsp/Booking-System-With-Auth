@@ -3,6 +3,7 @@ import  express  from 'express';
 import type { Express } from 'express';
 import cookieParser from 'cookie-parser';
 import authRoute from "./modules/auth/auth.routes.js"
+import bookingRoute from "./modules/booking/booking.routes.js"
 
 const app: Express = express();
 app.use(express.json());
@@ -10,6 +11,7 @@ app.use(express.urlencoded({extended:true}));
 app.use(cookieParser())
 
 app.use("/api/auth", authRoute)
+app.use("/api/bookings", bookingRoute)
 
 
 export default app;
