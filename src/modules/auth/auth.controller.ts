@@ -61,7 +61,7 @@ export const renewAccessToken = async(req: Request, res: Response) => {
         maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
     });
 
-    ApiResponse.ok(res, "Tokens renewed successfully", {accessToken: newAccessToken})
+    ApiResponse.ok(res, "Tokens renewed successfully, please update the bearer token ", {accessToken: newAccessToken})
 }
 
 export const logout = async(req: Request, res: Response) => {
